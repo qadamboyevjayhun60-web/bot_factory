@@ -9,7 +9,7 @@ async def _health(request):
     return web.Response(text="OK")
 
 
-async def start_keep_alive():
+async def start_web_server(*args, **kwargs):
     app = web.Application()
     app.router.add_get("/", _health)
     app.router.add_get("/health", _health)
@@ -20,3 +20,7 @@ async def start_keep_alive():
     await site.start()
     log.info("Keep-alive server %s portda ishga tushdi", port)
     return runner
+
+
+# eski nom bilan ham ishlashi uchun
+start_keep_alive = start_web_server
