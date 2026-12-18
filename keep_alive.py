@@ -1,14 +1,22 @@
 import os
+import logging
 from aiohttp import web
 
-async def handle(request):
-    return web.Response(text="Bot ishlamoqda!")
+log = logging.getLogger("botfactory")
 
-async def start_web_server():
+
+async def _health(request):
+    return web.Response(text="OK")
+
+
+async def start_keep_alive():
     app = web.Application()
-    app.router.add_get('/', handle)
+    app.router.add_get("/", _health)
+    app.router.add_get("/health", _health)
     runner = web.AppRunner(app)
     await runner.setup()
-    port = int(os.environ.get("PORT", 8080))
-    site = web.TCPSite(runner, '0.0.0.0', port)
+    port = int(os.environ.get("PORT", 10000))
+    site = web.TCPSite(runner, "0.0.0.0", port)
     await site.start()
+    log.info("Keep-alive server %s portda ishga tushdi", port)
+    return runner
